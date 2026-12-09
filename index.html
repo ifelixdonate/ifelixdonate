@@ -1,100 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brawl Boost Admin</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="iFelix Donate katalogida Brawl Stars uchun gemlar va Brawl Pass, PUBG Mobile uchun UC to‘plamlarini ko‘ring.">
+  <title>iFelix Donate — O‘yinlar katalogi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #10130f;
+      --panel: #181d17;
+      --border: #30392c;
+      --text: #f7f7ef;
+      --muted: #b7c0b0;
+      --accent: #dcfa70;
+      --heading: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 400 1rem/1.55 "DM Sans", system-ui, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(74rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip-link { position: fixed; z-index: 5; top: .75rem; left: .75rem; transform: translateY(-200%); }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header { border-bottom: 1px solid var(--border); }
+    .site-header .wrap, .site-footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem 1.25rem;
+      min-height: 4.5rem;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.13rem; font-weight: 700; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: .53rem;
+      background: var(--accent);
+      color: #141b0a;
+      font: italic 800 1.65rem/1 var(--heading);
+    }
+    .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-weight: 700; }
+    .nav-link:hover { color: var(--accent); }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      align-items: center;
+      min-height: 27rem;
+      margin-top: 1.55rem;
+      overflow: hidden;
+      border: 1px solid #384730;
+      border-radius: 1.25rem;
+      background: radial-gradient(ellipse at 80% 57%, #384e24, #202d1b 43%, #191f17 78%);
+    }
+    .hero-copy { z-index: 1; padding: clamp(1.75rem, 5.5vw, 4rem); }
+    .hero h1, .section-title, .game-title {
+      font-family: var(--heading);
+      font-weight: 800;
+      line-height: .97;
+    }
+    .hero h1 { font-size: clamp(3.4rem, 6.6vw, 6.25rem); letter-spacing: -.025em; }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero-copy p { max-width: 27rem; margin-top: 1.2rem; color: #d4dbcc; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      min-height: 3.1rem;
+      padding: .6rem 1.05rem;
+      border-radius: .55rem;
+      background: var(--accent);
+      color: #141b0a;
+      font-weight: 700;
+    }
+    .hero-copy .button { margin-top: 1.55rem; }
+    .button:hover { background: #eaff9f; }
+    .hero-art { position: relative; align-self: stretch; isolation: isolate; }
+    .hero-art::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: linear-gradient(#cffe8618 1px, transparent 1px), linear-gradient(90deg, #cffe8618 1px, transparent 1px);
+      background-size: 2rem 2rem;
+      mask-image: radial-gradient(ellipse, #000, transparent 74%);
+      content: "";
+    }
+    .hero-art::after {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 48%;
+      width: min(75%, 22rem);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1px solid #dcfa7060;
+      border-radius: 50%;
+      background: radial-gradient(circle, #a2d4495c, #7fad2414 72%);
+      box-shadow: 0 0 0 1.7rem #dcfa700b, 0 0 0 3.4rem #dcfa7008;
+      content: "";
+    }
+    .hero-art img {
+      position: absolute;
+      inset: auto 0 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 14px 24px #0c120db3);
+    }
+
+    .catalog { padding-block: 2.8rem 3.65rem; scroll-margin-top: 1rem; }
+    .section-title { margin-bottom: 1.15rem; font-size: clamp(2.4rem, 5vw, 3.25rem); }
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .9rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      background: var(--panel);
+    }
+    a.game-card:hover { border-color: var(--accent); }
+    .game-art { aspect-ratio: 16 / 9; overflow: hidden; background-color: #2a3525; }
+    .game-art img { width: 100%; height: 100%; object-fit: cover; }
+    .brawl-art { background-color: #4c285d; }
+    .brawl-art img { object-position: center 38%; }
+    .pubg-art { background: radial-gradient(ellipse at 50% 70%, #a66533, #422c22); }
+    .pubg-art img { object-fit: contain; object-position: center bottom; }
+    .royale-art { background-color: #234866; }
+    .clans-art { background-color: #62413e; }
+    .game-content { display: flex; flex: 1; flex-direction: column; gap: .45rem; padding: 1rem; }
+    .game-title { font-size: 1.85rem; }
+    .game-content p { color: var(--muted); font-size: .92rem; }
+    .game-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem;
+      margin-top: auto;
+      padding-top: .6rem;
+      color: var(--accent);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 54rem) {
+      .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 42rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding-bottom: .5rem; }
+      .hero-art { min-height: clamp(12.5rem, 58vw, 18rem); }
+      .hero-art::after { width: min(64%, 15rem); }
+    }
+    @media (max-width: 27rem) {
+      .game-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="admin-locked">
-  <div class="admin-login" id="adminLogin">
-    <form class="admin-login-card" id="adminLoginForm">
-      <p class="eyebrow">Faqat admin uchun</p>
-      <h1>Admin kirish</h1>
-      <p class="hero-text">Admin panel foydalanuvchilarga ko'rinmaydi. Davom etish uchun parol kiriting.</p>
-      <label class="admin-field">
-        <span>Admin parol</span>
-        <input type="password" id="adminPassword" placeholder="Parol" required>
-      </label>
-      <button class="primary-button full-width" type="submit">Kirish</button>
-      <p class="admin-error" id="adminError"></p>
-    </form>
-  </div>
+<body>
+  <a class="button skip-link" href="#main">Asosiy tarkibga o‘tish</a>
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">F</span> iFelix Donate</a>
+      <nav aria-label="Asosiy menyu"><a class="nav-link" href="#katalog">Katalog</a></nav>
+    </div>
+  </header>
 
-  <div class="page-shell admin-app" id="adminApp" hidden>
-    <header class="hero admin-hero">
-      <nav class="topbar">
-        <div class="brand">
-          <span class="brand-mark">AD</span>
-          <div>
-            <p class="eyebrow">Faqat admin uchun</p>
-            <h1>Brawl Boost Admin</h1>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Sevimli o‘yinlar <span>uchun top-up</span></h1>
+        <p>Brawl Stars uchun gemlar va Brawl Pass, PUBG Mobile uchun UC to‘plamlarini ko‘ring.</p>
+        <a class="button" href="#katalog">O‘yinlarni ko‘rish <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="img/leon_dino_leon_001.png" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="catalog" id="katalog" aria-labelledby="catalog-title">
+      <h2 class="section-title" id="catalog-title">O‘yinlar katalogi</h2>
+      <ul class="game-grid" role="list">
+        <li>
+          <a class="game-card" href="TOPUP/brawlstars/index.html" aria-labelledby="brawl-title brawl-action">
+            <div class="game-art brawl-art"><img src="img/GHBEYW0WEAA2N23.jpeg" alt="" decoding="async"></div>
+            <div class="game-content">
+              <h3 class="game-title" id="brawl-title">Brawl Stars</h3>
+              <p>Gemlar va Brawl Pass Plus</p>
+              <span class="game-action" id="brawl-action">To‘plamlarni ko‘rish <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="game-card" href="TOPUP/PUBG/index.html" aria-labelledby="pubg-title pubg-action">
+            <div class="game-art pubg-art"><img src="img/pubg-png-playerunknown-battlegrounds-windows-central-0.png" alt="" decoding="async"></div>
+            <div class="game-content">
+              <h3 class="game-title" id="pubg-title">PUBG Mobile</h3>
+              <p>UC to‘plamlari</p>
+              <span class="game-action" id="pubg-action">To‘plamlarni ko‘rish <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <div class="game-card">
+            <div class="game-art royale-art"><img src="img/eyJwYXRoIjoic3VwZXJjZWxsXC9maWxlXC80SEQzUWJTN0g3VnJkUE1ENVp2eC5wbmcifQ_supercell_m3Kilkm5YQ79_Njnrsso7xomOdmXqQlrAZPacydXARM.png" alt="" decoding="async"></div>
+            <div class="game-content">
+              <h3 class="game-title">Clash Royale</h3>
+              <p>Hozircha to‘plamlar mavjud emas</p>
+            </div>
           </div>
-        </div>
-        <div class="topbar-links">
-          <a class="nav-link" href="../index.html">Store sahifa</a>
-          <a class="ghost-button" href="#orders">Zakazlar</a>
-        </div>
-      </nav>
-
-      <section class="hero-grid">
-        <div class="hero-copy">
-          <p class="hero-tag">Zakazlar va narxlar boshqaruvi</p>
-          <h2>Zakazlarni ko'ring va narxlarni shu yerdan o'zgartiring.</h2>
-          <p class="hero-text">
-            Bu admin sahifa brauzer ichida saqlangan zakazlarni ko'rsatadi. Shu yerda barcha mahsulot narxlarini yangilab, asosiy store sahifasiga qo'llashingiz mumkin.
-          </p>
-          <div class="hero-actions">
-            <a class="primary-button" href="#prices">Narxlarni o'zgartirish</a>
-            <a class="secondary-button" href="#orders">Zakazlarni ko'rish</a>
+        </li>
+        <li>
+          <div class="game-card">
+            <div class="game-art clans-art"><img src="img/Loading_Screen_2021_9th_Clashiversary.png" alt="" decoding="async"></div>
+            <div class="game-content">
+              <h3 class="game-title">Clash of Clans</h3>
+              <p>Hozircha to‘plamlar mavjud emas</p>
+            </div>
           </div>
-        </div>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-        <aside class="hero-card">
-          <p class="card-kicker">Admin eslatma</p>
-          <h3>Lokal boshqaruv</h3>
-          <p class="price" id="orderCount">0 ta</p>
-          <p class="card-copy">Zakazlar va narxlar shu brauzerda saqlanadi. Boshqa qurilmadan kirilsa alohida bo'ladi.</p>
-        </aside>
-      </section>
-    </header>
-
-    <main>
-      <section class="section" id="prices">
-        <div class="section-heading">
-          <p class="eyebrow">Narxlar</p>
-          <h2>Mahsulot narxlarini shu yerdan o'zgartiring.</h2>
-        </div>
-
-        <form class="admin-card admin-form" id="priceForm">
-          <div class="price-grid" id="priceGrid"></div>
-          <div class="admin-actions">
-            <button class="primary-button" type="submit">Narxlarni saqlash</button>
-            <button class="secondary-button" type="button" id="resetPrices">Standart narxlar</button>
-          </div>
-        </form>
-      </section>
-
-      <section class="section" id="orders">
-        <div class="section-heading">
-          <p class="eyebrow">Zakazlar</p>
-          <h2>Tushgan barcha so'rovlar shu yerda.</h2>
-        </div>
-
-        <div class="admin-card orders-card">
-          <div class="admin-actions">
-            <button class="secondary-button" type="button" id="clearOrders">Zakazlarni tozalash</button>
-          </div>
-          <div class="orders-list" id="ordersList"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div class="toast" id="toast" aria-live="polite"></div>
-  <script src="admin.js"></script>
+  <footer class="site-footer">
+    <div class="wrap"><p>© iFelix Donate</p><a class="nav-link" href="#top">Yuqoriga <span aria-hidden="true">&nbsp;↑</span></a></div>
+  </footer>
 </body>
 </html>
